@@ -34,6 +34,23 @@ O Railway injeta `PORT` automaticamente.
 - `/api/fifa-results`: busca os resultados na Railway API e normaliza os placares dos 90 minutos.
 - `/health`: healthcheck usado pelo Railway.
 
+## Area administrativa
+
+A tela `Admin` fica disponivel no deploy do Railway. Use:
+
+```txt
+login: alexmira
+senha: alexcnpat
+```
+
+Na area `Resultados manuais`, cada jogo tem:
+
+- campos para informar o placar dos 90 minutos;
+- botao `Salvar`, que marca o jogo como correcao manual;
+- botao `Usar API`, que libera o jogo para voltar a ser atualizado automaticamente.
+
+Correcoes manuais ficam salvas no navegador e nao sao sobrescritas pela sincronizacao automatica da API.
+
 ## Regra dos placares
 
 Somente placares dos 90 minutos entram na pontuacao. Se a API trouxer um jogo decidido em prorrogacao ou penaltis sem `home_regulation_score` e `away_regulation_score`, o servidor ignora esse jogo para nao pontuar com placar incorreto.
